@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Hi there, I'm Junaid — Connect with Me</title>
+  <style>
+    :root{--accent:#1d4ed8}
+    body{font-family:Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background:#f7fafc; color:#0f172a; margin:0; padding:32px; display:flex; justify-content:center}
+    .card{width:100%;max-width:760px;background:white;border-radius:12px;box-shadow:0 8px 30px rgba(2,6,23,0.08);padding:28px;text-align:center}
+    h1{margin:0 0 6px;font-size:28px}
+    p.lead{margin:0 0 18px;color:#334155;font-size:18px}
+    .links{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0;justify-content:center}
+    .link-btn{display:inline-block;padding:10px 14px;border-radius:10px;text-decoration:none;background:linear-gradient(180deg,#eef2ff,#e0e7ff);color:var(--accent);font-weight:600;box-shadow:0 3px 8px rgba(30,58,138,0.07)}
+    .meta{margin:8px 0;color:#475569}
+    .small{font-size:13px;color:#94a3b8}
+    .qr-area{display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:center}
+    .qr-box{background:#f1f5f9;border-radius:8px;padding:12px}
+    input[type=text]{width:100%;padding:8px;border-radius:8px;border:1px solid #e2e8f0}
+    .row{display:flex;gap:12px}
+    .col{flex:1}
+    .btn{padding:10px 12px;border-radius:10px;border:none;background:var(--accent);color:white;font-weight:600;cursor:pointer}
+    footer{margin-top:16px;color:#94a3b8;font-size:13px}
+    .copy{background:#eef2ff;color:var(--accent);border-radius:8px;padding:6px 8px;font-size:13px;border:none}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <header>
+      <h1 id="name">Hi there, I'm Junaid</h1>
+      <p class="lead" id="bio">Here are my official social accounts — let’s connect!</p>
+    </header>
+
+    <section>
+      <div class="links" id="links">
+        <a class="link-btn" href="https://instagram.com/i_juna1d" target="_blank">Instagram</a>
+        <a class="link-btn" href="https://tiktok.com/@i_juna1d" target="_blank">TikTok</a>
+        <a class="link-btn" href="https://www.snapchat.com/add/i_juna1d" target="_blank">Snapchat</a>
+      </div>
+
+      <div class="meta">
+        <div>Email: <a href="mailto:yourname@example.com" id="email">yourname@example.com</a></div>
+        <div>WhatsApp/Phone: <span id="phone">+92-3XX-XXXXXXX</span></div>
+      </div>
+
+      <hr style="margin:18px 0;border:none;border-top:1px solid #eef2f6">
+
+      <h3 style="margin:0 0 10px">QR code for this page</h3>
+      <p class="small">Host this file online (GitHub Pages, Netlify, or any web host). Then open the hosted page and use the controls below to create a QR that points to the page URL so people who scan will land on your link-page.</p>
+
+      <div class="qr-area">
+        <div class="qr-box" style="min-width:300px;text-align:center">
+          <img id="qrcode" alt="QR code" style="width:250px;height:250px;object-fit:contain;display:block;margin:0 auto;border-radius:6px;background:white">
+          <div class="small" style="margin-top:8px">QR currently encodes: <span id="encodedUrl" style="word-break:break-all"></span></div>
+        </div>
+
+        <div style="flex:1;min-width:280px">
+          <label class="small">Use this URL for the QR (leave empty to use this page's URL)</label>
+          <div class="row" style="margin-top:6px">
+            <input class="col" type="text" id="urlInput" placeholder="https://your-hosted-page.example.com/index.html">
+            <button class="btn" id="genBtn">Generate QR</button>
+          </div>
+
+          <p class="small" style="margin-top:10px">Tip: After generating, right-click the QR image -> Save image to download. You can print or share that image.</p>
+        </div>
+      </div>
+
+      <hr style="margin:18px 0;border:none;border-top:1px solid #eef2f6">
+
+      <h3 style="margin:0 0 8px">Quick actions</h3>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
+        <button class="copy" data-copy-target="name">Copy Name</button>
+        <button class="copy" data-copy-target="bio">Copy Bio</button>
+        <button class="copy" data-copy-target="links">Copy All Links Text</button>
+      </div>
+
+      <footer>
+        <div>Made with ❤️ — Anyone scanning your QR will open this page and see your official social links.</div>
+      </footer>
+    </section>
+  </div>
+
+<script>
+  function getDefaultPageUrl(){
+    return location.href;
+  }
+
+  function generateQrFor(url){
+    const q = document.getElementById('qrcode');
+    const encoded = encodeURIComponent(url);
+    q.src = 'https://chart.googleapis.com/chart?chs=300x300&cht=qr&chl=' + encoded + '&choe=UTF-8';
+    document.getElementById('encodedUrl').textContent = url;
+  }
+
+  document.getElementById('genBtn').addEventListener('click', ()=>{
+    const input = document.getElementById('urlInput').value.trim();
+    const url = input || getDefaultPageUrl();
+    generateQrFor(url);
+  });
+
+  window.addEventListener('load', ()=>{
+    const initial = getDefaultPageUrl();
+    document.getElementById('urlInput').placeholder = 'Leave empty to use this page URL (' + initial + ')';
+    generateQrFor(initial);
+  });
+
+  document.querySelectorAll('.copy').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const target = btn.getAttribute('data-copy-target');
+      if(target === 'links'){
+        const links = Array.from(document.querySelectorAll('#links a')).map(a=>a.textContent + ': ' + a.href).join('\n');
+        navigator.clipboard.writeText(links).then(()=>btn.textContent='Copied!');
+      } else {
+        const el = document.getElementById(target);
+        const text = el ? el.textContent : '';
+        navigator.clipboard.writeText(text).then(()=>btn.textContent='Copied!');
+      }
+      setTimeout(()=>btn.textContent='Copy',1200);
+    });
+  });
+</script>
+</body>
+</html>
